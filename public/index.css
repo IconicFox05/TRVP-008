@@ -1,0 +1,380 @@
+@font-face {
+  font-family: 'Fira Sans';
+  src: url('./fonts/FiraSans-Regular.ttf');
+}
+
+:root {
+  --red: #bd3724;
+  --ink: #292721;
+  --line: #e7e3dc;
+  --muted: #746f67;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f8f6f1;
+  color: var(--ink);
+  font: 16px/1.35 'Fira Sans', sans-serif;
+}
+
+button, select, input {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: transparent;
+}
+
+button {
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 10px 16px;
+  transition: background .15s, color .15s;
+}
+
+button:hover {
+  background: #eeeae3;
+}
+
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+.wrap {
+  width: min(1280px, 92%);
+  margin: auto;
+}
+
+#app-header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar, .brand, nav, .user-info, .heading, .menu-header, .dish, .controls, footer {
+  display: flex;
+  align-items: center;
+}
+
+.bar {
+  min-height: 78px;
+  gap: 6%;
+}
+
+.brand {
+  gap: 9px;
+  font: bold italic 31px Georgia, serif;
+  letter-spacing: -1px;
+  color: var(--red);
+}
+
+.brand svg {
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  color: white;
+}
+
+nav {
+  gap: 24px;
+}
+
+nav button {
+  border-radius: 0;
+  padding: 28px 4px 25px;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+}
+
+nav button.active, nav button:hover {
+  background: white;
+  color: var(--red);
+  border-color: currentColor;
+}
+
+.user-info {
+  margin-left: auto;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.user-info svg {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  background: #f3efe8;
+  border-radius: 50%;
+}
+
+.heading {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+main > .heading {
+  margin: 42px 0 24px;
+}
+
+h1 {
+  font: bold clamp(32px, 4vw, 48px) Georgia, serif;
+  letter-spacing: -1.6px;
+}
+
+.primary {
+  background: var(--red);
+  color: white;
+  padding: 13px 20px;
+}
+
+.primary:hover {
+  background: #a82b19;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.filters button {
+  padding: 8px 17px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: 15px;
+}
+
+.filters button:hover {
+  border-color: #9c978e;
+}
+
+.filters .selected {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+
+.menulists-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+  padding-bottom: 48px;
+}
+
+.menulist, .directory .dish, dialog {
+  background: white;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 6px #44320e06;
+  padding: 0 20px 18px;
+}
+
+.menu-header {
+  gap: 10px;
+  padding: 19px 0 16px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+h2 {
+  font-size: 21px;
+  letter-spacing: -.5px;
+}
+
+.variant {
+  background: #fcece6;
+  color: #a93520;
+  font-size: 13px;
+  border-radius: 7px;
+  padding: 4px 8px;
+}
+
+.controls {
+  margin-left: auto;
+  margin-right: -6px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  color: #857f76;
+  padding: 7px;
+  border-radius: 7px;
+}
+
+.icon:hover {
+  color: var(--red);
+  background: #fff0ec;
+}
+
+.dish {
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.dish + .dish {
+  border-top: 1px solid #f1eee9;
+}
+
+.picture {
+  flex: none;
+  height: 44px;
+  width: 44px;
+  padding: 5px;
+  border-radius: 13px;
+  stroke-width: 1.65;
+}
+
+.type0 { background: #edf4df; color: #48703a; }
+.type1 { background: #fff1dc; color: #aa5519; }
+.type2 { background: #ffede6; color: #a33a20; }
+.type3 { background: #fbf5d9; color: #80621a; }
+.type4 { background: #f9e9ee; color: #914642; }
+
+small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.dish-name {
+  padding: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.dish-name:hover {
+  background: transparent;
+  color: var(--red);
+  text-decoration: underline;
+}
+
+#create, .add-dish-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.add-dish-btn {
+  margin-top: 6px;
+  width: 100%;
+  border: 1px dashed #d9c6ba;
+  color: var(--red);
+  font-size: 15px;
+}
+
+.add-dish-btn:hover {
+  background: #fff6f1;
+}
+
+.directory .dish {
+  padding: 18px;
+}
+
+dialog {
+  margin: auto;
+  width: min(420px, 94vw);
+  padding: 24px;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: #211e1a66;
+}
+
+.fields {
+  display: grid;
+  gap: 16px;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+
+label {
+  min-width: 0;
+  font-size: 14px;
+}
+
+select, input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #cecac1;
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+footer {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.warning {
+  background: #fff0e8;
+  padding: 12px;
+  border-radius: 10px;
+  color: #9e321b;
+}
+
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+}
+
+@media (max-width: 1190px) {
+  .menulists-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 875px) {
+  .menulists-container { grid-template-columns: minmax(0, 1fr); }
+  .bar { flex-wrap: wrap; padding-top: 12px; }
+  nav { order: 3; width: 100%; }
+  nav button { padding: 14px 0; }
+  main > .heading { margin: 24px 0 18px; flex-wrap: wrap; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+  .filters button { white-space: nowrap; }
+}
+
+@media (max-width: 420px) {
+  .menulist { padding: 0 12px 12px; }
+  .icon { padding: 5px; }
+  .dish, .menu-header { gap: 7px; }
+  .picture { width: 37px; height: 37px; }
+  h2 { font-size: 18px; }
+  h3 { font-size: 15px; }
+  .brand { font-size: 26px; }
+  .user-info { font-size: 0; gap: 0; }
+  .primary { padding: 11px 12px; }
+}

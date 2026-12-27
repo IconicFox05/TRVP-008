@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пицеррия МС · Бизнес-ланчи</title>
+  <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <header id="app-header">
+    <div class="wrap bar">
+      <div class="brand">
+        <svg aria-hidden="true"><use href="/icons.svg#pizza"/></svg>Пицеррия МС
+      </div>
+      <nav>
+        <button id="lunch" class="active">Бизнес-ланчи</button>
+        <button id="catalog">Справочник блюд</button>
+      </nav>
+      <div class="user-info">
+        <svg aria-hidden="true"><use href="/icons.svg#user-round"/></svg>Администратор
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="heading">
+      <h1>Бизнес-ланчи</h1>
+      <button class="primary" id="create">
+        <svg aria-hidden="true"><use href="/icons.svg#plus"/></svg>
+        <span>Добавить меню</span>
+      </button>
+    </div>
+    <div class="filters"></div>
+    <ol class="menulists-container"></ol>
+  </main>
+
+  <template id="menu-template">
+    <li class="menulist">
+      <div class="menu-header">
+        <h2></h2>
+        <span class="variant"></span>
+        <div class="controls"></div>
+      </div>
+      <ul class="dishes-container"></ul>
+      <button class="add-dish-btn">
+        <svg aria-hidden="true"><use href="/icons.svg#plus"/></svg>
+        Добавить блюдо
+      </button>
+    </li>
+  </template>
+
+  <template id="dish-template">
+    <li class="dish">
+      <svg class="picture" aria-hidden="true"><use/></svg>
+      <div class="details">
+        <small></small>
+        <h3></h3>
+      </div>
+      <div class="controls"></div>
+    </li>
+  </template>
+
+  <dialog>
+    <form>
+      <div class="heading">
+        <h2></h2>
+        <button type="button" class="icon" aria-label="Закрыть" id="close">
+          <svg aria-hidden="true"><use href="/icons.svg#x"/></svg>
+        </button>
+      </div>
+      <div class="fields"></div>
+      <p class="warning" role="alert" hidden></p>
+      <footer>
+        <button type="button" id="cancel">Отмена</button>
+        <button type="submit" class="primary"></button>
+      </footer>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="/index.js"></script>
+</body>
+</html>
